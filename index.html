@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pancake Volume Analytics</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-pancakes" style="color: var(--primary);"></i>
+            <span>Pancake<span style="color: var(--primary);">Analytics</span></span>
+        </div>
+        <button id="theme-toggle" class="btn-icon" onclick="toggleTheme()">
+            <i class="fa-solid fa-sun"></i>
+        </button>
+    </nav>
+
+    <div class="container">
+        <header class="dashboard-header">
+            <div class="upload-card">
+                <h2><i class="fa-solid fa-cloud-arrow-up"></i> Import Data</h2>
+                <p>Upload file CSV transaksi untuk memulai analisis.</p>
+                
+                <div class="file-input-wrapper">
+                    <input type="file" id="csvFile" accept=".csv" class="file-input" onchange="updateFileName()">
+                    <label for="csvFile" class="file-label">
+                        <i class="fa-solid fa-file-csv"></i> <span id="fileName">Pilih File CSV...</span>
+                    </label>
+                    <button class="btn-primary" onclick="processCSV()">
+                        Analisis Sekarang
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div id="loading" class="hidden">
+            <div class="spinner"></div>
+            <p>Memproses Data...</p>
+        </div>
+
+        <main id="dashboard" class="hidden">
+            
+            <div class="stats-grid" id="stats"></div>
+
+            <div class="charts-container">
+                <div class="card chart-card">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-chart-line"></i> Pergerakan Harga</h3>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="priceChart"></canvas>
+                    </div>
+                </div>
+                <div class="card chart-card">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-chart-simple"></i> Volume per Waktu</h3>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="volumeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-grid">
+                
+                <div class="card">
+                    <div class="card-header header-flex">
+                        <h3><i class="fa-solid fa-trophy"></i> Top Wallets</h3>
+                        <div class="sort-controls">
+                            <button id="btn-sort-vol" class="btn-xs active" onclick="setSortMode('volume')">Volume</button>
+                            <button id="btn-sort-freq" class="btn-xs" onclick="setSortMode('frequency')">Freq</button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table-compact">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Wallet Address</th>
+                                    <th>Freq</th>
+                                    <th>Total Vol</th>
+                                </tr>
+                            </thead>
+                            <tbody id="top-wallets-body">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-list"></i> Riwayat Transaksi (100 Terakhir)</h3>
+                    </div>
+                    <div class="table-responsive" id="table-container">
+                        </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.10/dayjs.min.js"></script>
+    
+    <script src="app.js"></script>
+</body>
+</html>
